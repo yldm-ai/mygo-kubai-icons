@@ -121,7 +121,7 @@ Update `gen/upstream.json` to the release generated from; CI checks the generate
 
 ## Release
 
-Merging to `main` releases by itself once CI passes (`.github/workflows/release.yml`, configured in `.releaserc.json`): semantic-release reads the [conventional commits](https://www.conventionalcommits.org/) since the last tag, makes a patch release for `fix` and `perf`, a minor one for `feat` and a major one for a breaking change, tags `vX.Y.Z` and publishes the notes as a GitHub Release. Other types, such as `docs`, `ci` and `chore`, release nothing.
+Merging to `main` releases by itself (`.github/workflows/release.yml`, configured in `.releaserc.json`): semantic-release reads the [conventional commits](https://www.conventionalcommits.org/) since the last tag, makes a patch release for `fix` and `perf`, a minor one for `feat` and a major one for a breaking change, tags `vX.Y.Z` and publishes the notes as a GitHub Release. Other types, such as `docs`, `ci` and `chore`, release nothing.
 
 ## License
 

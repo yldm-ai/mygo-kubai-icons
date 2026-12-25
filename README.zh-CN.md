@@ -121,7 +121,7 @@ go test ./...
 
 ## 发布
 
-合并到 `main` 且 CI 通过后自动发布（`.github/workflows/release.yml`，配置在 `.releaserc.json`）：semantic-release 读取上一个标签以来的[约定式提交](https://www.conventionalcommits.org/zh-hans/)，`fix` 和 `perf` 发补丁版本，`feat` 发次版本，破坏性改动发主版本，打上 `vX.Y.Z` 标签并把更新记录发布为 GitHub Release。`docs`、`ci`、`chore` 等其他类型不发布。
+合并到 `main` 后自动发布（`.github/workflows/release.yml`，配置在 `.releaserc.json`）：semantic-release 读取上一个标签以来的[约定式提交](https://www.conventionalcommits.org/zh-hans/)，`fix` 和 `perf` 发补丁版本，`feat` 发次版本，破坏性改动发主版本，打上 `vX.Y.Z` 标签并把更新记录发布为 GitHub Release。`docs`、`ci`、`chore` 等其他类型不发布。
 
 ## 许可
 

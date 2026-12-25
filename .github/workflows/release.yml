@@ -1,10 +1,8 @@
 name: Release
 
-# Releases main once CI has passed on it. semantic-release reads the conventional commits since the last tag: fix and perf make a patch release, feat a minor one, a breaking change a major one, and anything else none. It pushes the tag vX.Y.Z, which is all a Go module needs, and publishes a GitHub Release with the notes; it commits nothing back, so GITHUB_TOKEN is enough. The configuration is .releaserc.json.
+# Releases every push to main. semantic-release reads the conventional commits since the last tag: fix and perf make a patch release, feat a minor one, a breaking change a major one, and anything else none. It pushes the tag vX.Y.Z, which is all a Go module needs, and publishes a GitHub Release with the notes; it commits nothing back, so GITHUB_TOKEN is enough. The configuration is .releaserc.json.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
 
 permissions:
@@ -17,13 +15,12 @@ concurrency:
 
 jobs:
   release:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
-      # The commit CI passed on. When main has moved on since, semantic-release sees that it is behind and releases nothing; the newer commit's own run releases it.
+      # The commit that was pushed. When main has moved on since, semantic-release sees that it is behind and releases nothing; the newer commit's own run releases it.
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
